@@ -1,3 +1,7 @@
+# SQL Server Dynamic MCP
+
+Connect Codex to SQL Server 2019 and 2022 to explore databases, list tables, and run SELECT queries directly from chat. Includes reusable command skills and a Windows installer for easy setup.
+
 ## Installation
 [Download Windows Installer](https://github.com/RieEvans/sqlserver-dynamic-mcp/releases/download/v1.0.0/SQLServerDynamicMCP-Setup-1.0.0-x64.exe)
 
