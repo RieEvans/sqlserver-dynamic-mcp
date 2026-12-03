@@ -1,0 +1,54 @@
+SQL Server Dynamic MCP - Windows x64
+
+Install this application for your Windows user, then leave "Configure SQL
+connections and register with Codex" checked on the final page.
+
+Node.js and production dependencies are included. No npm command is needed.
+The recipient needs Codex and access to their own SQL Server databases.
+SQL Server itself is not installed by this setup.
+
+Connection setup:
+  Enable either or both connections.
+  sql2019 uses SQL authentication with a hostname, TCP port, and SQL login.
+  sql2022 uses Windows authentication under the Windows account running Codex.
+  For Windows authentication, install a 64-bit Microsoft ODBC Driver 17 or 18
+  for SQL Server if none is available. This installer does not install ODBC.
+  A fixed TCP port can be used instead of a named instance / SQL Browser.
+  Use Test Connections, then Save and Finish.
+
+Codex registration:
+  Setup writes the per-user CODEX_HOME/config.toml, or ~/.codex/config.toml
+  when CODEX_HOME is unset. It uses the bundled node.exe and install path.
+  Existing settings remain semantically intact; formatting/comments may change.
+  Existing config and matching skills are backed up before replacement.
+  To replace an existing sqlserver-dynamic entry or skills, select the explicit
+  replacement checkbox. Other MCP entries are retained.
+  Skills are copied to ~/.agents/skills so they work across projects.
+  Restart Codex after setup. A project's own MCP config can override this
+  per-user registration; update that project config separately if needed.
+
+Commands in chat (use $ to find the skills):
+  $listalldatabases
+  $listalldatabases2019
+  $listalldatabases2022
+  $usedb [YourDatabaseName] -v 2022
+
+Reconfigure from Start Menu > SQL Server Dynamic MCP > Configure SQL Connections.
+Use a SQL account with only the permissions you intend to grant to queries.
+Credentials are stored locally in .env, with access restricted to your user
+and SYSTEM. Never share .env or its backups. Distribution builds exclude them.
+
+Uninstall from Windows Installed Apps. The uninstaller removes its MCP
+registration only if it still points to this installation. It retains your
+local .env/settings backups and installed skills; remove these manually if
+you no longer need them. Earlier MCP registrations can be restored from the
+config.toml.backup-* files. Skills backups are in CODEX_HOME/sqlserver-dynamic-backups.
+
+Build (developers):
+  Install Inno Setup and run:
+  powershell -NoProfile -File installer/build.ps1 -CompilerPath "path\to\ISCC.exe"
+  Output: artifacts/SQLServerDynamicMCP-Setup-1.0.0-x64.exe
+  Builds use the current Windows x64 Node.js executable (Node >= 22) and a
+  clean npm ci --omit=dev --ignore-scripts from package-lock.json. Native
+  msnodesqlv8 uses its included prebuilt binary. A dependency-load check runs
+  before packaging. Network access is needed at build time only.
