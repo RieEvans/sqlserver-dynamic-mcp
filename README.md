@@ -1,6 +1,7 @@
 # SQL Server Dynamic MCP
 
-Connect Codex to SQL Server 2019 and 2022 to explore databases, list tables, and run SELECT queries directly from chat. Includes reusable command skills and a Windows installer for easy setup.
+Give AI assistants direct access to SQL Server 2019 and 2022 so they can explore database structures, inspect tables, and query related records. 
+This helps the AI trace data relationships and investigate issues using your actual database instead of relying on manually shared SQL snippets.
 
 ## Installation
 [Download Windows Installer](https://github.com/RieEvans/sqlserver-dynamic-mcp/releases/download/v1.0.0/SQLServerDynamicMCP-Setup-1.0.0-x64.exe)
