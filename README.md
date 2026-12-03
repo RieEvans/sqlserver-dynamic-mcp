@@ -1,4 +1,5 @@
 ## Installation
+[Download Windows Installer](https://github.com/RieEvans/sqlserver-dynamic-mcp/releases/download/v1.0.0/SQLServerDynamicMCP-Setup-1.0.0-x64.exe)
 
 1. Download SQLServerDynamicMCP-Setup-1.0.0-x64.exe from Releases.
 2. Run the installer.
